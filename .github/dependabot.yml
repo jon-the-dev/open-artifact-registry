@@ -1,20 +1,52 @@
-#VERSION=1.0
-
+# Dependabot updates are grouped into one monthly version-update PR across ecosystems.
+# Security updates are grouped per ecosystem where GitHub supports grouped security updates.
 version: 2
+multi-ecosystem-groups:
+  monthly-dependencies:
+    schedule:
+      interval: monthly
+      time: 09:00
+      timezone: America/Los_Angeles
+    labels:
+      - dependencies
 updates:
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-  # - package-ecosystem: "terraform"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  # - package-ecosystem: "docker"
-  #   directory: "/"
-  #   schedule:
-  # interval: "weekly"
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+  - package-ecosystem: github-actions
+    directory: /
+    patterns:
+      - "*"
+    multi-ecosystem-group: monthly-dependencies
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    patterns:
+      - "*"
+    multi-ecosystem-group: monthly-dependencies
+    groups:
+      docker-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    patterns:
+      - "*"
+    multi-ecosystem-group: monthly-dependencies
+    groups:
+      docker-compose-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: pre-commit
+    directory: /
+    patterns:
+      - "*"
+    multi-ecosystem-group: monthly-dependencies
+    groups:
+      pre-commit-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
